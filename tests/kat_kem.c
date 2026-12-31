@@ -36,7 +36,7 @@ static OQS_STATUS kem_kat(const char *method_name, bool all) {
 	size_t max_count;
 	OQS_KAT_PRNG *prng;
 
-	prng = OQS_KAT_PRNG_new(method_name);
+	prng = OQS_KAT_PRNG_new();
 	if (prng == NULL) {
 		goto err;
 	}

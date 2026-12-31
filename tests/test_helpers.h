@@ -37,7 +37,7 @@ typedef struct {
 	void (*free)(OQS_KAT_PRNG_state *);
 } OQS_KAT_PRNG;
 
-OQS_KAT_PRNG *OQS_KAT_PRNG_new(const char *method_name);
+OQS_KAT_PRNG *OQS_KAT_PRNG_new(void);
 
 void OQS_KAT_PRNG_seed(OQS_KAT_PRNG *prng, const uint8_t *seed, const uint8_t *personalization_string);
 

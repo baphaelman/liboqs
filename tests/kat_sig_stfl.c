@@ -168,7 +168,7 @@ OQS_STATUS sig_stfl_kat(const char *method_name, const char *katfile) {
 	OQS_STATUS rc, ret = OQS_ERROR;
 	OQS_KAT_PRNG *prng = NULL;
 
-	prng = OQS_KAT_PRNG_new(method_name);
+	prng = OQS_KAT_PRNG_new();
 	if (prng == NULL) {
 		goto err;
 	}

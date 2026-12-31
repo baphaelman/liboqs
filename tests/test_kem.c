@@ -426,35 +426,17 @@ int main(int argc, char **argv) {
 #endif
 
 #if OQS_USE_PTHREADS
-#define MAX_LEN_KEM_NAME_ 64
-	// don't run Classic McEliece in threads because of large stack usage
-	char no_thread_kem_patterns[][MAX_LEN_KEM_NAME_] = { "Classic-McEliece", "HQC-256-" };
-	int test_in_thread = 1;
-	for (size_t i = 0; i < sizeof(no_thread_kem_patterns) / MAX_LEN_KEM_NAME_; ++i) {
-		if (strstr(alg_name, no_thread_kem_patterns[i]) != NULL) {
-			test_in_thread = 0;
-			break;
-		}
+	pthread_t thread;
+	struct thread_data td;
+	td.alg_name = alg_name;
+	int trc = pthread_create(&thread, NULL, test_wrapper, &td);
+	if (trc) {
+		fprintf(stderr, "ERROR: Creating pthread\n");
+		OQS_destroy();
+		return EXIT_FAILURE;
 	}
-	if (test_in_thread) {
-		pthread_t thread;
-		struct thread_data td;
-		td.alg_name = alg_name;
-		int trc = pthread_create(&thread, NULL, test_wrapper, &td);
-		if (trc) {
-			fprintf(stderr, "ERROR: Creating pthread\n");
-			OQS_destroy();
-			return EXIT_FAILURE;
-		}
-		pthread_join(thread, NULL);
-		rc = td.rc;
-	} else {
-		rc = kem_test_correctness(alg_name, false);
-		if (rc == OQS_SUCCESS) {
-			// test with derandomized keygen
-			rc = kem_test_correctness(alg_name, true);
-		}
-	}
+	pthread_join(thread, NULL);
+	rc = td.rc;
 #else
 	rc = kem_test_correctness(alg_name, false);
 	if (rc == OQS_SUCCESS) {

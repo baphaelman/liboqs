@@ -5,8 +5,8 @@
 ci_family_report.py
 
 Single-file CLI that generates a periodic report of GitHub Actions CI
-compute time spent per liboqs algorithm family (BIKE, Classic McEliece,
-ML-KEM, ML-DSA, SLH-DSA, XMSS, ...).
+compute time spent per liboqs algorithm family (BIKE, ML-KEM,
+ML-DSA, SLH-DSA, XMSS, ...).
 
 Subcommands (see `<subcommand> --help` for details):
 

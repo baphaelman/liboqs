@@ -1416,7 +1416,7 @@ OQS_STATUS sig_kat(const char *method_name, bool all) {
 	OQS_KAT_PRNG *prng = NULL;
 	size_t max_count;
 
-	prng = OQS_KAT_PRNG_new(method_name);
+	prng = OQS_KAT_PRNG_new();
 	if (prng == NULL) {
 		goto err;
 	}

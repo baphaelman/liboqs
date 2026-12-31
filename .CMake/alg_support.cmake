@@ -528,7 +528,6 @@ elseif (${OQS_ALGS_ENABLED} STREQUAL "STD")
 elseif(${OQS_ALGS_ENABLED} STREQUAL "NIST_R4")
     set(OQS_NIST_R4_ALGS
         KEM_bike
-        KEM_classic_mceliece
         KEM_hqc
     )
     filter_algs("${OQS_NIST_R4_ALGS}")
